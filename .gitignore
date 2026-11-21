@@ -1,0 +1,10 @@
+﻿# Task C temporary testing data
+data/products.php
+
+# PHP temporary files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -15,7 +15,7 @@ Group work on the backend of the Campus Market site using PHP and the database.
 | Elvis Mwirigi Kanyugi | CIT-223-120/2024 | nomerelvis | [e.g. repo manager, catalog page] |
 | Doreen Mulee| CIT-223-070/2024 | doreenmulee26@gmail.com | [task] |
 | Lempukoti Alvin Kimani | CIT-223-072/2024 | alvinkimani685@gmail.com | [task] |
-| Zeituna Saadia | CIT-223-036/2024 | zeitunasaadia@gmail.com | [task] |
+| Zeituna Saadia | CIT-223-036/2024 | zeitunasaadia@gmail.com | [task A]|
 | Georgina Imbuga | CIT-223-099/2024 | anyangeimbuga@gmail.com | [task] |
 | Evans Mwirigi | CIT-223-068/2024 | mwirigi595@gmail.com | [task] | 
 

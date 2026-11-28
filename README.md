@@ -13,7 +13,7 @@ Group work on the backend of the Campus Market site using PHP and the database.
 | Name | Admission number | GitHub username | Task owned |
 |------|------------------|-----------------|------------|
 | Elvis Mwirigi Kanyugi | CIT-223-120/2024 | nomerelvis | [e.g. repo manager, catalog page] |
-| | | | [task] |
+|Zeituna Saadia |CIT-223-036/2024 |zeitunasaadia | [A] |
 | | | | [task] |
 | | | | [task] |
 | | | | [task] |

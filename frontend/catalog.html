@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniStoreHub | Product Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="favcon.png">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">UniStoreHub</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html" class="active">Catalog</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog-header">
+      <h1>Product Catalog</h1>
+      <p>Browse available items posted by fellow students.</p>
+      <div class="catalog-tools">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <span class="visually-hidden">Search products</span>
+          <input type="search" id="product-search" placeholder="Search products..." autocomplete="off">
+        </label>
+        <label class="filter-box" for="category-filter">
+          <span>Category</span>
+          <select id="category-filter">
+            <option value="All">All</option>
+            <option value="Textbooks">Textbooks</option>
+            <option value="Tech">Tech</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Essentials">Essentials</option>
+          </select>
+        </label>
+        <button class="cart-button" type="button" aria-label="Shopping cart, 0 items">
+          <span class="cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6.1M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
+            </svg>
+          </span>
+          <span>Cart</span>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+      <p class="cart-total" aria-live="polite">Cart total: KES <span id="cart-total">0</span></p>
+    </section>
+
+    <section class="gallery-section" aria-label="Product slideshow">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Selected finds</p>
+          <h2>Browse the collection</h2>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-control" id="previous-slide" type="button" aria-label="Previous product">&#8592;</button>
+          <span id="slide-count" aria-live="polite">0 / 0</span>
+          <button class="gallery-control" id="next-slide" type="button" aria-label="Next product">&#8594;</button>
+        </div>
+      </div>
+      <div id="product-gallery" class="product-gallery" aria-live="polite"></div>
+      <p class="gallery-empty" id="gallery-empty" hidden>No products match this search and category. Try another filter.</p>
+    </section>
+
+    <section class="product-grid" id="product-grid" aria-label="Products"></section>
+    <div class="no-results" id="no-results" role="status" aria-live="polite" hidden>
+      <p>No products match this search and category. Try another filter.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 UniStoreHub. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

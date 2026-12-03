@@ -13,11 +13,12 @@ Group work on the backend of the Campus Market site using PHP and the database.
 | Name | Admission number | GitHub username | Task owned |
 |------|------------------|-----------------|------------|
 | Elvis Mwirigi Kanyugi | CIT-223-120/2024 | nomerelvis | [e.g. repo manager, catalog page] |
+| Lempukoti Alvin Kimani | CIT-223-072/2024 | Alvin-Kimani7391 | Task C: Product Search and Category Filtering |
 | | | | [task] |
 | | | | [task] |
 | | | | [task] |
 | | | | [task] |
-| | | | [task] | 
+| | | | [task] |
 
 ## Foundation decisions
 

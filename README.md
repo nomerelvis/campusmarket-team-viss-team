@@ -25,3 +25,10 @@ Group work on the backend of the Campus Market site using PHP and the database.
 ## Foundation decisions
 
 We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. cleanest structure or most complete features]. [Member 1] brought [improvement], [Member 2] brought [improvement], and so on, each merged through a pull request.
+## conflict log
+
+### PR #7 (zeitunasaadia)
+ File: README.md (members table)
+What conflicted: My branch and main both changed the same row in the members table.
+ How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
+ What I kept: Every member's name, admission number, GitHub username and task.

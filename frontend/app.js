@@ -44,16 +44,36 @@ function formatPrice(price) {
 
 function validateQuantity(value) {
 	const text = String(value).trim();
-	if (!/^\d+$/.test(text) || Number(text) < 1) {
-		return { valid: false, message: "Quantity must be a whole number greater than 0" };
+
+	if (text === "") {
+		return { valid: false, message: "Quantity is required. Enter a whole number of 1 or more." };
 	}
 
-	const quantity = Number(text);
-	if (!Number.isSafeInteger(quantity)) {
+	// Digits with an optional minus sign and decimal part count as a number.
+	// Anything else (letters, symbols) is rejected.
+	if (!/^-?\d+(\.\d+)?$/.test(text)) {
+		return { valid: false, message: "Quantity must be a number. Letters and symbols are not allowed." };
+	}
+
+	const number = Number(text);
+
+	if (number < 0) {
+		return { valid: false, message: "Quantity cannot be negative. Enter 1 or more." };
+	}
+
+	if (number === 0) {
+		return { valid: false, message: "Quantity cannot be zero. Enter 1 or more." };
+	}
+
+	if (text.includes(".")) {
+		return { valid: false, message: "Quantity must be a whole number, not a decimal." };
+	}
+
+	if (!Number.isSafeInteger(number)) {
 		return { valid: false, message: "Quantity is too large" };
 	}
 
-	return { valid: true, message: "", value: quantity };
+	return { valid: true, message: "", value: number };
 }
 
 function showFieldError(field, errorElement, message) {
@@ -264,10 +284,26 @@ function setupRegistrationForm() {
 				? ""
 				: "Name must contain at least 2 characters";
 		},
-		email(value) {
-			return value.includes("@")
-				? ""
-				: "Email must contain an @ symbol";
+				email(value) {
+			const text = value.trim();
+
+			if (text === "") {
+				return "Email is required. Enter an address like name@student.com.";
+			}
+
+			if (!text.includes("@")) {
+				return "Email must contain an @ symbol";
+			}
+
+			if (text.indexOf("@") !== text.lastIndexOf("@")) {
+				return "Email must contain only one @ symbol";
+			}
+
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+				return "Email needs a name before the @ and a domain like student.com after it.";
+			}
+
+			return "";
 		},
 		password(value) {
 			return value.length >= 8

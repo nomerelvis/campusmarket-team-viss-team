@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/functions.php';
 $products = require __DIR__ . '/data/products.php';
 
 /* ========== TASK B: END (setup) ========== */
-?>
+?>  
 <!DOCTYPE html>
 <html lang="en">
 <head>

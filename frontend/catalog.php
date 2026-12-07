@@ -2,10 +2,10 @@
 /* ========== TASK B: START (setup) ========== */
 
 // Load the formatPrice() helper function.
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../backend/includes/functions.php';
 
 // Load the products array from the data file.
-$products = require __DIR__ . '/data/products.php';
+$products = require __DIR__ . '/../backend/data/products.php';
 
 /* ========== TASK B: END (setup) ========== */
 ?>  

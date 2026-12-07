@@ -1,3 +1,14 @@
+<?php
+/* ========== TASK B: START (setup) ========== */
+
+// Load the formatPrice() helper function.
+require_once __DIR__ . '/includes/functions.php';
+
+// Load the products array from the data file.
+$products = require __DIR__ . '/data/products.php';
+
+/* ========== TASK B: END (setup) ========== */
+?>  
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,7 +81,30 @@
       <p class="gallery-empty" id="gallery-empty" hidden>No products match this search and category. Try another filter.</p>
     </section>
 
-    <section class="product-grid" id="product-grid" aria-label="Products"></section>
+    <section class="product-grid" id="product-grid" aria-label="Products">
+      <?php /* ========== TASK B: START (product rendering) ========== */ ?>
+      <?php // Loop through the products array and create one card per product. ?>
+      <?php foreach ($products as $product): ?>
+        <article class="product-card" data-id="<?= (int) $product['id'] ?>" data-category="<?= htmlspecialchars($product['category']) ?>">
+          <?php // Product image and alt text. htmlspecialchars() makes the values safe to display. ?>
+          <img src="<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['alt']) ?>" width="600" height="400" loading="lazy" style="max-width: 100%; height: auto;">
+          <?php // Product details: category, name, description and condition (theme-specific field). ?>
+          <p class="product-category"><?= htmlspecialchars($product['category']) ?></p>
+          <h3><?= htmlspecialchars($product['name']) ?></h3>
+          <p class="product-description"><?= htmlspecialchars($product['description']) ?></p>
+          <p class="product-condition">Condition: <?= htmlspecialchars($product['condition']) ?></p>
+          <?php // Price, formatted with the formatPrice() helper. ?>
+          <p class="product-price"><?= htmlspecialchars(formatPrice($product['price'])) ?></p>
+          <?php // Stock logic: 0 shows "Sold out", 1 to 5 shows "Only N left", above 5 shows nothing. ?>
+          <?php if ($product['stock'] === 0): ?>
+            <p class="stock-status sold-out">Sold out</p>
+          <?php elseif ($product['stock'] <= 5): ?>
+            <p class="stock-status low-stock">Only <?= (int) $product['stock'] ?> left</p>
+          <?php endif; ?>
+        </article>
+      <?php endforeach; // End of the product loop. ?>
+      <?php /* ========== TASK B: END (product rendering) ========== */ ?>
+    </section>
     <div class="no-results" id="no-results" role="status" aria-live="polite" hidden>
       <p>No products match this search and category. Try another filter.</p>
     </div>

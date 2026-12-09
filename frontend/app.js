@@ -276,7 +276,7 @@ function setupRegistrationForm() {
 	const form = document.querySelector("#register-form");
 	if (!form) return;
 
-	const fields = ["name", "email", "password", "phone"];
+const fields = ["name", "email", "password", "phone", "confirmPassword"]; 
 	const successMessage = document.querySelector("#register-success");
 	const validators = {
 		name(value) {
@@ -310,6 +310,11 @@ function setupRegistrationForm() {
 				? ""
 				: "Password must be at least 8 characters";
 		},
+		confirmPassword(value) {
+    return value === form.elements.password.value
+        ? ""
+        : "Passwords do not match";
+   },
 		phone(value) {
 			return /^\d+$/.test(value.trim())
 				? ""

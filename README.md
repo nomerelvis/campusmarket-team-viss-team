@@ -33,3 +33,6 @@ We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. 
 What conflicted: My branch and main both changed the same row in the members table.
  How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
  What I kept: Every member's name, admission number, GitHub username and task.
+ ###   PR #6 (Georgina Imbuga)
+
+  Improved the registration form by adding a Confirm Password field with JavaScript validation. The system checks whether the entered password matches the confirmation password and displays an error message when the passwords do not match. This improves form validation and helps prevent users from submitting inconsistent password entries.

@@ -33,3 +33,7 @@ We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. 
 What conflicted: My branch and main both changed the same row in the members table.
  How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
  What I kept: Every member's name, admission number, GitHub username and task.
+
+## Task E: Add-a-product form
+
+frontend/add-product.php validates product name, price, category, and stock on the server. Categories come from backend/data/products.php. A valid submission redirects to frontend/product-confirmation.php`, which displays a temporary product preview; listings are not saved to the catalog or database.

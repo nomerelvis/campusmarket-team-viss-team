@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UniStoreHub | Home</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favcon.png">
-  <script src="app.js" defer></script>
-</head>
-<body>
-
-  <header>
-    <a href="index.html" class="logo">UniStoreHub</a>
-    <nav>
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-         <li><a href="register.html">Register</a></li>
-        <li><a href="catalog.html">Catalog</a></li>
-      </ul>
-    </nav>
-  </header>
+<?php
+// Task A: set the page title, then load the shared header.
+$pageTitle = 'Home';
+require __DIR__ . '/../backend/includes/header.php';
+?>
 
   <main class="home-main">
     <section class="hero">
@@ -28,8 +11,8 @@
         <h1>Find what you need. Pass on what you do not.</h1>
         <p class="hero-text">UniStoreHub makes student-to-student shopping simple, affordable, and close to home.</p>
         <div class="hero-actions">
-          <a href="catalog.html" class="btn">Browse the catalog</a>
-          <a href="catalog.html" class="text-link">See the latest finds <span aria-hidden="true">&rarr;</span></a>
+          <a href="catalog.php" class="btn">Browse the catalog</a>
+          <a href="catalog.php" class="text-link">See the latest finds <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="hero-proof">
           <strong>Made for student life</strong>
@@ -50,7 +33,7 @@
         <p class="eyebrow">A better way to buy on campus</p>
         <h2>Good finds, fair prices, fewer errands.</h2>
       </div>
-      <a href="catalog.html" class="text-link">View all products <span aria-hidden="true">&rarr;</span></a>
+      <a href="catalog.php" class="text-link">View all products <span aria-hidden="true">&rarr;</span></a>
     </section>
 
     <section class="features">
@@ -72,9 +55,4 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 UniStoreHub. All rights reserved.</p>
-  </footer>
-
-</body>
-</html>
+<?php require __DIR__ . '/../backend/includes/footer.php'; ?>

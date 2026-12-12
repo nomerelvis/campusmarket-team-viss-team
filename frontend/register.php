@@ -28,6 +28,11 @@ require __DIR__ . '/../backend/includes/header.php';
         <p class="field-error" id="password-error" aria-live="polite"></p>
       </div>
       <div class="form-field">
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" aria-describedby="confirmPassword-error">
+    <p class="field-error" id="confirmPassword-error" aria-live="polite"></p>
+  </div>
+      <div class="form-field">
         <label for="phone">Phone number</label>
         <input id="phone" name="phone" type="text" inputmode="numeric" autocomplete="tel" aria-describedby="phone-error">
         <p class="field-error" id="phone-error" aria-live="polite"></p>

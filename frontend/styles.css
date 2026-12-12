@@ -542,7 +542,8 @@ footer {
 
 .filter-box select,
 .quantity-input,
-.register-form input {
+.register-form input,
+.register-form select {
   border: 1px solid var(--border-color);
   border-radius: 4px;
   color: var(--text-color);
@@ -744,6 +745,24 @@ footer {
   padding: 1.5rem;
 }
 
+.form-errors {
+  background: #fff3f2;
+  border: 1px solid #a32929;
+  border-radius: 6px;
+  color: #7f1d1d;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.form-errors h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.form-errors ul {
+  padding-left: 1.25rem;
+}
+
 .form-field {
   display: grid;
   gap: 0.4rem;
@@ -754,6 +773,7 @@ footer {
 }
 
 .register-form input:focus,
+.register-form select:focus,
 .quantity-input:focus,
 .filter-box select:focus {
   border-color: var(--primary-color);

@@ -276,16 +276,16 @@ function setupRegistrationForm() {
 	const form = document.querySelector("#register-form");
 	if (!form) return;
 
-const fields = ["name", "email", "password", "phone", "confirmPassword"]; 
 	const successMessage = document.querySelector("#register-success");
+	const sendsToServer = form.hasAttribute("action");
 	const validators = {
-		name(value) {
-			return value.trim().length >= 2
+		name(field) {
+			return field.value.trim().length >= 2
 				? ""
 				: "Name must contain at least 2 characters";
 		},
-				email(value) {
-			const text = value.trim();
+		email(field) {
+			const text = field.value.trim();
 
 			if (text === "") {
 				return "Email is required. Enter an address like name@student.com.";
@@ -305,45 +305,50 @@ const fields = ["name", "email", "password", "phone", "confirmPassword"];
 
 			return "";
 		},
-		password(value) {
-			return value.length >= 8
+		password(field) {
+			return field.value.length >= 8
 				? ""
 				: "Password must be at least 8 characters";
 		},
-		confirmPassword(value) {
-    return value === form.elements.password.value
-        ? ""
-        : "Passwords do not match";
-   },
-		phone(value) {
-			return /^\d+$/.test(value.trim())
+		confirmPassword(field) {
+			return field.value === form.elements.password.value
+				? ""
+				: "Passwords do not match";
+		},
+		phone(field) {
+			return /^\d+$/.test(field.value.trim())
 				? ""
 				: "Phone number must contain digits only";
 		}
 	};
+	// Only check the fields this form actually has.
+	const fields = Object.keys(validators).filter((name) => form.elements[name]);
 
 	form.addEventListener("submit", (event) => {
-		event.preventDefault();
 		let formIsValid = true;
 
 		fields.forEach((name) => {
 			const field = form.elements[name];
 			const errorElement = document.querySelector(`#${name}-error`);
-			const message = validators[name](field.value);
-			showFieldError(field, errorElement, message);
+			const message = validators[name](field);
+			if (errorElement) showFieldError(field, errorElement, message);
 			if (message) formIsValid = false;
 		});
 
 		if (!formIsValid) {
-			successMessage.classList.remove("is-visible");
+			event.preventDefault();
+			if (successMessage) successMessage.classList.remove("is-visible");
 			return;
 		}
 
+		// Valid and the form posts to PHP: let it submit.
+		if (sendsToServer) return;
+
+		// Static page: keep the original behaviour.
+		event.preventDefault();
 		form.reset();
-		fields.forEach((name) => {
-			form.elements[name].setAttribute("aria-invalid", "false");
-		});
-		playSuccessAnimation(successMessage);
+		fields.forEach((name) => form.elements[name].setAttribute("aria-invalid", "false"));
+		if (successMessage) playSuccessAnimation(successMessage);
 	});
 }
 

@@ -1,24 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UniStoreHub | Register</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favcon.png">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <header>
-    <a href="index.html" class="logo">UniStoreHub</a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="catalog.html">Catalog</a></li>
-        <li><a href="register.html" class="active">Register</a></li>
-      </ul>
-    </nav>
-  </header>
+<?php
+// Task A: set the page title, then load the shared header.
+$pageTitle = 'Register';
+require __DIR__ . '/../backend/includes/header.php';
+?>
 
   <main class="register-main">
     <section class="register-intro">
@@ -58,8 +42,4 @@
     </form>
   </main>
 
-  <footer>
-    <p>&copy; 2026 UniStoreHub. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+<?php require __DIR__ . '/../backend/includes/footer.php'; ?>

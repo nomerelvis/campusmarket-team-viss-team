@@ -2,35 +2,17 @@
 /* ========== TASK B: START (setup) ========== */
 
 // Load the formatPrice() helper function.
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../backend/includes/functions.php';
 
 // Load the products array from the data file.
-$products = require __DIR__ . '/data/products.php';
+$products = require __DIR__ . '/../backend/data/products.php';
 
 /* ========== TASK B: END (setup) ========== */
-?>  
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UniStoreHub | Product Catalog</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favcon.png">
-  <script src="app.js" defer></script>
-</head>
-<body>
 
-  <header>
-    <a href="index.html" class="logo">UniStoreHub</a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="catalog.html" class="active">Catalog</a></li>
-        <li><a href="register.html">Register</a></li>
-      </ul>
-    </nav>
-  </header>
+// Task A: set the page title, then load the shared header.
+$pageTitle = 'Product Catalog';
+require __DIR__ . '/../backend/includes/header.php';
+?>
 
   <main>
     <section class="catalog-header">
@@ -110,9 +92,4 @@ $products = require __DIR__ . '/data/products.php';
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 UniStoreHub. All rights reserved.</p>
-  </footer>
-
-</body>
-</html>
+<?php require __DIR__ . '/../backend/includes/footer.php'; ?>

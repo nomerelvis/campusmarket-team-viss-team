@@ -25,7 +25,7 @@ Group work on the backend of the Campus Market site using PHP and the database.
 
 ## Foundation decisions
 
-We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. cleanest structure or most complete features]. [Member 1] brought [improvement], [Member 2] brought [improvement], and so on, each merged through a pull request.
+We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. cleanest structure or most complete features]. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.[Member 1] brought [improvement], [Member 2] brought [improvement], and so on, each merged through a pull request.
 ## conflict log
 
 ### PR #7 (zeitunasaadia)
@@ -33,6 +33,3 @@ We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. 
 What conflicted: My branch and main both changed the same row in the members table.
  How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
  What I kept: Every member's name, admission number, GitHub username and task.
- ###   PR #6 (Georgina Imbuga)
-
-  Improved the registration form by adding a Confirm Password field with JavaScript validation. The system checks whether the entered password matches the confirmation password and displays an error message when the passwords do not match. This improves form validation and helps prevent users from submitting inconsistent password entries.

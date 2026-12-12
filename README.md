@@ -33,9 +33,3 @@ We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. 
 What conflicted: My branch and main both changed the same row in the members table.
  How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
  What I kept: Every member's name, admission number, GitHub username and task.
-
- ### PR #8 (Doreen2loud)
-File: README.md (members table)
-What conflicted: My branch and main both filled the first empty row of the members table.
-How I resolved it: I merged main into my branch using GitHub's conflict editor and kept Alvin's and Evans's rows along with mine, removing only the conflict markers.
-What I kept: Every member's name, admission number, GitHub username and task.

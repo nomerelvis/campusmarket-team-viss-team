@@ -310,13 +310,10 @@ function setupRegistrationForm() {
 				? ""
 				: "Password must be at least 8 characters";
 		},
-		confirm_password(field) {
+		confirmPassword(field) {
 			return field.value === form.elements.password.value
 				? ""
 				: "Passwords do not match";
-		},
-		terms(field) {
-			return field.checked ? "" : "You must accept the terms";
 		},
 		phone(field) {
 			return /^\d+$/.test(field.value.trim())

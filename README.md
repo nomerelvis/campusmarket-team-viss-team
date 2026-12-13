@@ -26,6 +26,22 @@ Group work on the backend of the Campus Market site using PHP and the database.
 ## Foundation decisions
 
 We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. cleanest structure or most complete features]. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.[Member 1] brought [improvement], [Member 2] brought [improvement], and so on, each merged through a pull request.
+
+## Interfaces
+
+The shared user and authentication function names and contracts are defined below. Implementations belong in `backend/includes/users.php` and `backend/includes/auth.php`. Keep these names stable so team members can build against them from day one. A name change requires a pull request and a message to the team.
+
+| Function | Takes | Returns |
+|---|---|---|
+| `loadUsers()` | Nothing | An array of associative user records. |
+| `findUserByEmail($email)` | `$email`: the email address to search for (`string`) | The matching associative user record (`array`), or `null` if not found. |
+| `addUser($user)` | `$user`: the associative user record to add (`array`) | `true` if the user was added successfully; otherwise `false` (`bool`). |
+| `startSession()` | Nothing | Nothing (`void`); starts the user's session. |
+| `isLoggedIn()` | Nothing | `true` if a user is logged in; otherwise `false` (`bool`). |
+| `currentUser()` | Nothing | The logged-in user's associative record (`array`), or `null` if no user is logged in. |
+| `requireLogin()` | Nothing | Nothing (`void`); enforces that the current request is from a logged-in user. |
+| `requireRole($role)` | `$role`: the required role name (`string`) | Nothing (`void`); enforces that the current user has that role. |
+
 ## conflict log
 
 ### PR #7 (zeitunasaadia)

@@ -2,10 +2,9 @@
 // Task C: login.php
 require_once __DIR__ . '/includes/users.php';
 require_once __DIR__ . '/includes/auth.php';
-require_once __DIR__ . '/includes/session_timeout.php';
 
+// startSession() (Task A) also handles the 30-minute idle timeout.
 startSession();
-enforceIdleTimeout();
 
 const MAX_ATTEMPTS = 5;
 const LOCK_SECONDS = 30;
@@ -64,8 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_role'] = $user['role'];
             $_SESSION['last_activity'] = time();
 
-            $target = safeRedirectTarget($_SESSION['redirect_after_login'] ?? null);
-            unset($_SESSION['redirect_after_login']);
+            $target = safeRedirectTarget($_SESSION['return_to'] ?? null);
+            unset($_SESSION['return_to']);
 
             header('Location: ' . ($target ?? 'dashboard.php'));
             exit;

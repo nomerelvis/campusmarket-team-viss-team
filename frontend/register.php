@@ -71,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             // Only the hash is stored. The role is fixed here and never read from the form.
             $added = addUser([
+                'id'            => bin2hex(random_bytes(16)),
                 'name'          => $name,
                 'email'         => $emailKey,
                 'password_hash' => password_hash($pass, PASSWORD_DEFAULT),
@@ -79,13 +80,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($added) {
                 $_SESSION['flash'] = 'Your account has been created. You can now log in.';
-                header('Location: login.php', true, 303);
+                header('Location: ../backend/login.php', true, 303);
                 exit;
             }
 
-            // Someone else registered this email after the check above.
-            $errors[] = $duplicateMessage;
-        } catch (RuntimeException $e) {
+            // addUser() returns false for a duplicate email or a failed save.
+            $errors[] = findUserByEmail($emailKey) !== null
+                ? $duplicateMessage
+                : 'We could not save your account. Please try again.';
+        } catch (Exception $e) {
             error_log('Registration could not be saved: ' . $e->getMessage());
             $errors[] = 'We could not save your account. Please try again.';
         }

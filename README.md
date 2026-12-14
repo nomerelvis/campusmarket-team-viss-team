@@ -12,20 +12,32 @@ Group work on the backend of the Campus Market site using PHP and the database.
 
 | Name | Admission number | GitHub username | Task owned |
 |------|------------------|-----------------|------------|
-| Elvis Mwirigi Kanyugi | CIT-223-120/2024 | nomerelvis | [e.g. repo manager, catalog page] |
+| Elvis Mwirigi Kanyugi | CIT-223-120/2024 | nomerelvis | repo manager |
 | Georgina imbuga anyange | CIT-223-099/2024 | anyangeimbuga | [Adding a product form] |
 | Zeituna Saadia | CIT-223-036/2024 | zeitunasaadia | TASK A: Shared layout task |
 | Doreen Mulee | CIT-223-070/2024 | Doreen2loud | [Task D: Registration form (register.php, welcome.php)] |
 | Lempukoti Alvin Kimani | CIT-223-072/2024 | Alvin-Kimani7391 | Task C: Product Search and Category Filtering |
 | Evans Mwirigi | CIT-223-068/2024 | mwirigi2000 | TASK B: A catalog built from data |
-| | | | [task] |
-| | | | [task] |
-| | | | [task] |
-| | | | [task] |
 
 ## Foundation decisions
 
-We chose Elvis Mwirigi Kanyugi's solo project as our base because [reason, e.g. cleanest structure or most complete features]. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.[Member 1] brought [improvement], [Member 2] brought [improvement], and so on, each merged through a pull request.
+We chose Elvis Mwirigi Kanyugi's solo project as our base because of its cleanest structure and most complete features. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.Zeituna Saadia brought about adding specific validation message for quantity and email from her project in app.js,each merged through a pull request.
+
+## Interfaces
+
+The shared user and authentication function names and contracts are defined below. Implementations belong in `backend/includes/users.php` and `backend/includes/auth.php`. Keep these names stable so team members can build against them from day one. A name change requires a pull request and a message to the team.
+
+| Function | Takes | Returns |
+|---|---|---|
+| `loadUsers()` | Nothing | An array of associative user records. |
+| `findUserByEmail($email)` | `$email`: the email address to search for (`string`) | The matching associative user record (`array`), or `null` if not found. |
+| `addUser($user)` | `$user`: the associative user record to add (`array`) | `true` if the user was added successfully; otherwise `false` (`bool`). |
+| `startSession()` | Nothing | Nothing (`void`); starts the user's session. |
+| `isLoggedIn()` | Nothing | `true` if a user is logged in; otherwise `false` (`bool`). |
+| `currentUser()` | Nothing | The logged-in user's associative record (`array`), or `null` if no user is logged in. |
+| `requireLogin()` | Nothing | Nothing (`void`); enforces that the current request is from a logged-in user. |
+| `requireRole($role)` | `$role`: the required role name (`string`) | Nothing (`void`); enforces that the current user has that role. |
+
 ## conflict log
 
 ### PR #7 (zeitunasaadia)
@@ -34,6 +46,8 @@ What conflicted: My branch and main both changed the same row in the members tab
  How I resolved it: I merged main into my branch and kept Doreen's,Alvin's and evans' rows using Accept Both Changes.
  What I kept: Every member's name, admission number, GitHub username and task.
 
-## Task E: Add-a-product form
-
-frontend/add-product.php validates product name, price, category, and stock on the server. Categories come from backend/data/products.php. A valid submission redirects to frontend/product-confirmation.php`, which displays a temporary product preview; listings are not saved to the catalog or database.
+### PR #8 (Doreen2loud)
+File: README.md (members table)
+What conflicted: My branch and main both filled the first empty row of the members table.
+How I resolved it: I merged main into my branch using GitHub's conflict editor and kept Alvin's and Evans's rows along with mine, removing only the conflict markers.
+What I kept: Every member's name, admission number, GitHub username and task.

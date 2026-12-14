@@ -51,3 +51,4 @@ File: README.md (members table)
 What conflicted: My branch and main both filled the first empty row of the members table.
 How I resolved it: I merged main into my branch using GitHub's conflict editor and kept Alvin's and Evans's rows along with mine, removing only the conflict markers.
 What I kept: Every member's name, admission number, GitHub username and task.
+

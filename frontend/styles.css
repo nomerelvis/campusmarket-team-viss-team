@@ -816,6 +816,29 @@ footer {
   padding-left: 1.25rem;
 }
 
+.login-error,
+.flash-message {
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+}
+
+.login-error {
+  background: #fff3f2;
+  border: 1px solid #a32929;
+  color: #7f1d1d;
+}
+
+.flash-message {
+  background: #eaf5ef;
+  border: 1px solid #a8d5bc;
+  color: #176347;
+}
+
+.login-register-link {
+  margin-top: 1.25rem;
+}
+
 .form-field {
   display: grid;
   gap: 0.4rem;

@@ -84,27 +84,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Login';
 require __DIR__ . '/includes/header.php';
 ?>
-<main>
-  <h1>Login</h1>
+<main class="register-main">
+  <section class="register-intro">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in</h1>
+    <p>Sign in to access your campus marketplace account.</p>
+  </section>
 
   <?php if ($flash): ?>
-    <p class="flash"><?= htmlspecialchars($flash, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="flash-message" role="status"><?= htmlspecialchars($flash, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
   <?php endif; ?>
 
   <?php if ($error): ?>
-    <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
   <?php endif; ?>
 
-  <form method="post" action="login.php" novalidate>
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" required>
-
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" required>
-
-    <button type="submit">Log in</button>
+  <form class="register-form login-form" method="post" action="login.php" novalidate>
+    <div class="form-field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" autocomplete="username" value="<?= htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
+    </div>
+    <div class="form-field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">Log in</button>
   </form>
 
-  <p>No account? <a href="register.php">Register here</a>.</p>
+  <p class="login-register-link">No account? <a href="../frontend/register.php">Register here</a>.</p>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>

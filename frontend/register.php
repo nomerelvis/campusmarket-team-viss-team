@@ -1,6 +1,20 @@
 <?php
-// Task D: registration form. PHP checks everything on the server.
-// This runs before any HTML so the redirect below can work.
+// Task B: registration. PHP checks everything on the server.
+// This runs before any HTML so the session and the redirect can work.
+
+require_once __DIR__ . '/../backend/includes/auth.php';   // startSession()
+require_once __DIR__ . '/../backend/includes/users.php';  // findUserByEmail(), addUser()
+
+startSession();
+
+// Reads one posted field as a string. A crafted request such as name[]=x
+// sends an array, which is treated as empty instead of crashing the page.
+function postedText(string $key): string
+{
+    $value = $_POST[$key] ?? '';
+
+    return is_string($value) ? $value : '';
+}
 
 $errors = [];
 $name = '';
@@ -8,26 +22,39 @@ $email = '';
 $terms = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name    = trim($_POST['name'] ?? '');
-    $email   = trim($_POST['email'] ?? '');
-    $pass    = $_POST['password'] ?? '';
-    $confirm = $_POST['confirm_password'] ?? '';
+    $name    = trim(postedText('name'));
+    $email   = trim(postedText('email'));
+    $pass    = postedText('password');          // not trimmed: spaces count
+    $confirm = postedText('confirm_password');
     $terms   = isset($_POST['terms']);
+
+    // Emails are compared and stored in lower case, so A@x.com and a@x.com match.
+    $emailKey = strtolower($email);
+    $duplicateMessage = 'An account with this email address already exists. Try logging in instead.';
 
     if ($name === '') {
         $errors[] = 'Please enter your name.';
+    } elseif (strlen($name) < 2 || strlen($name) > 100) {
+        $errors[] = 'Your name must be between 2 and 100 characters long.';
+    } elseif (preg_match('//u', $name) !== 1) {
+        $errors[] = 'Your name contains characters that cannot be read.';
     }
 
     if ($email === '') {
         $errors[] = 'Please enter your email address.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'The email address is not valid. It should look like name@example.com.';
+    } elseif (findUserByEmail($emailKey) !== null) {
+        $errors[] = $duplicateMessage;
     }
 
     if ($pass === '') {
         $errors[] = 'Please choose a password.';
     } elseif (strlen($pass) < 8) {
         $errors[] = 'The password must be at least 8 characters long.';
+    } elseif (strlen($pass) > 72 || strpos($pass, "\0") !== false) {
+        // password_hash (bcrypt) ignores everything after 72 bytes.
+        $errors[] = 'The password must be no more than 72 characters and contain only normal characters.';
     }
 
     if ($confirm === '') {
@@ -40,10 +67,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'You must accept the terms to register.';
     }
 
-    // Success: redirect. The password is never stored, logged or passed on.
-    if (empty($errors)) {
-        header('Location: welcome.php?name=' . urlencode($name));
-        exit;
+    if ($errors === []) {
+        try {
+            // Only the hash is stored. The role is fixed here and never read from the form.
+            $added = addUser([
+                'name'          => $name,
+                'email'         => $emailKey,
+                'password_hash' => password_hash($pass, PASSWORD_DEFAULT),
+                'role'          => 'user',
+            ]);
+
+            if ($added) {
+                $_SESSION['flash'] = 'Your account has been created. You can now log in.';
+                header('Location: login.php', true, 303);
+                exit;
+            }
+
+            // Someone else registered this email after the check above.
+            $errors[] = $duplicateMessage;
+        } catch (RuntimeException $e) {
+            error_log('Registration could not be saved: ' . $e->getMessage());
+            $errors[] = 'We could not save your account. Please try again.';
+        }
     }
 }
 
@@ -102,7 +147,6 @@ require __DIR__ . '/../backend/includes/header.php';
         <p class="field-error" id="terms-error" aria-live="polite"></p>
       </div>
       <button class="btn" type="submit">Create account</button>
-      <p class="success-banner" id="register-success" aria-live="polite">Your account form was submitted successfully.</p>
     </form>
   </main>
 

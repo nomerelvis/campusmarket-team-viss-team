@@ -6,6 +6,11 @@ require_once __DIR__ . '/../backend/includes/auth.php';   // startSession()
 require_once __DIR__ . '/../backend/includes/users.php';  // findUserByEmail(), addUser()
 
 startSession();
+// Someone already logged in has no need to register.
+if (isLoggedIn()) {
+    header('Location: ../backend/dashboard.php');
+    exit;
+}
 
 // Reads one posted field as a string. A crafted request such as name[]=x
 // sends an array, which is treated as empty instead of crashing the page.

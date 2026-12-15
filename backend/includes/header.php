@@ -38,6 +38,9 @@ $assetPrefix = $isBackendPage ? '../frontend/' : '';
     <nav aria-label="Main navigation">
       <ul>
         <li><a href="<?= $frontendPrefix ?>index.php"<?= $currentPage === 'index.php' ? ' class="active"' : '' ?>>Home</a></li>
+        <?php if (!$isLoggedIn): ?>
+          <li><a href="<?= $frontendPrefix ?>register.php"<?= $currentPage === 'register.php' ? ' class="active"' : '' ?>>Register</a></li>
+        <?php endif; ?>
         <?php if ($isLoggedIn): ?>
           <li><a href="<?= $backendPrefix ?>dashboard.php"<?= $currentPage === 'dashboard.php' ? ' class="active"' : '' ?>>Dashboard</a></li>
         <?php else: ?>
@@ -51,8 +54,6 @@ $assetPrefix = $isBackendPage ? '../frontend/' : '';
             <li><a href="<?= $backendPrefix ?>admin.php"<?= $currentPage === 'admin.php' ? ' class="active"' : '' ?>>Admin</a></li>
           <?php endif; ?>
           <li><a href="<?= $backendPrefix ?>logout.php">Log out</a></li>
-        <?php else: ?>
-          <li><a href="<?= $frontendPrefix ?>register.php"<?= $currentPage === 'register.php' ? ' class="active"' : '' ?>>Register</a></li>
         <?php endif; ?>
       </ul>
     </nav>

@@ -11,6 +11,7 @@ $category = '';
 $stockInput = '';
 $priceValue = null;
 $stockValue = null;
+$imagePath = null;
 
 $getPostValue = static function (string $key): string {
     $value = $_POST[$key] ?? '';
@@ -63,12 +64,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    if (!isset($_FILES['product_image']) || !is_array($_FILES['product_image'])) {
+        $errors[] = 'Choose an image for the product.';
+    } else {
+        $upload = $_FILES['product_image'];
+
+        if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            $errors[] = 'Choose an image for the product.';
+        } elseif (($upload['error'] ?? UPLOAD_ERR_UNKNOWN) !== UPLOAD_ERR_OK) {
+            $errors[] = 'The product image could not be uploaded.';
+        } elseif (($upload['size'] ?? 0) > 5 * 1024 * 1024) {
+            $errors[] = 'The product image must be 5 MB or smaller.';
+        } elseif (!is_uploaded_file($upload['tmp_name'] ?? '')) {
+            $errors[] = 'The uploaded image is invalid.';
+        } else {
+            $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimeType = $fileInfo ? finfo_file($fileInfo, $upload['tmp_name']) : false;
+            if ($fileInfo) {
+                finfo_close($fileInfo);
+            }
+
+            $extensionsByMime = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+            ];
+
+            $imageInfo = getimagesize($upload['tmp_name']);
+            if (!isset($extensionsByMime[$mimeType]) || $imageInfo === false) {
+                $errors[] = 'Upload a valid JPG, PNG, or WebP image.';
+            }
+        }
+    }
+
+    if ($errors === []) {
+        $extension = $extensionsByMime[$mimeType];
+        $uploadDirectory = __DIR__ . '/uploads/products';
+
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true)) {
+            $errors[] = 'The upload directory could not be created.';
+        } else {
+            $fileName = 'product-' . bin2hex(random_bytes(12)) . '.' . $extension;
+            $destination = $uploadDirectory . '/' . $fileName;
+
+            if (!move_uploaded_file($upload['tmp_name'], $destination)) {
+                $errors[] = 'The product image could not be saved.';
+            } else {
+                $imagePath = 'uploads/products/' . $fileName;
+            }
+        }
+    }
+
     if ($errors === []) {
         $_SESSION['add_product_confirmation'] = [
             'name' => $productName,
             'price' => $priceValue,
             'category' => $category,
             'stock' => $stockValue,
+            'image' => $imagePath,
         ];
         session_write_close();
         header('Location: product-confirmation.php', true, 303);
@@ -98,7 +151,7 @@ require __DIR__ . '/../backend/includes/header.php';
     </section>
   <?php endif; ?>
 
-  <form class="register-form add-product-form" id="add-product-form" method="post" action="add-product.php" novalidate>
+  <form class="register-form add-product-form" id="add-product-form" method="post" action="add-product.php" enctype="multipart/form-data" novalidate>
     <div class="form-field">
       <label for="product_name">Product name</label>
       <input id="product_name" name="product_name" type="text" value="<?= htmlspecialchars($productName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
@@ -126,6 +179,11 @@ require __DIR__ . '/../backend/includes/header.php';
     <div class="form-field">
       <label for="stock">Stock quantity</label>
       <input id="stock" name="stock" type="text" inputmode="numeric" value="<?= htmlspecialchars($stockInput, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" required>
+    </div>
+    <div class="form-field">
+      <label for="product_image">Product image</label>
+      <input id="product_image" name="product_image" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <small>JPG, PNG, or WebP. Maximum size: 5 MB.</small>
     </div>
     <button class="btn" type="submit">Preview product</button>
   </form>

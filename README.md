@@ -51,3 +51,10 @@ File: README.md (members table)
 What conflicted: My branch and main both filled the first empty row of the members table.
 How I resolved it: I merged main into my branch using GitHub's conflict editor and kept Alvin's and Evans's rows along with mine, removing only the conflict markers.
 What I kept: Every member's name, admission number, GitHub username and task.
+
+### PR #24 (Doreen2loud)
+File: backend/includes/header.php
+What conflicted: My branch and main both changed the header menu. main had a new menu that depends on login, with Register at the bottom.
+How I resolved it: I merged main into my branch, resolved the conflict in VS Code, moved Register directly after Home and removed the duplicate and the conflict markers.
+What I kept: main's login-aware menu and theme choice, and every menu item once.
+

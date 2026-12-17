@@ -2,7 +2,7 @@
 Group work on backeendd of the Campus market site using PHP and the Database
 Team Name: viss-team
 Theme: Swap & Save (Eco Campus)
-Live Site: campusmarket-elvis-kanyugi.vercel.app
+Live Site: https://visss-project.free.nf
 
 # campusmarket-team-viss-team
 

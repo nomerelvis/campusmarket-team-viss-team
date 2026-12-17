@@ -21,7 +21,9 @@ Group work on the backend of the Campus Market site using PHP and the database.
 
 ## Foundation decisions
 
-We chose Elvis Mwirigi Kanyugi's solo project as our base because of its cleanest structure and most complete features. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.Zeituna Saadia brought about adding specific validation message for quantity and email from her project in app.js,each merged through a pull request.
+We chose Elvis Mwirigi Kanyugi's solo project as our base because of its cleanest structure and most complete features. Doreen Mulee extended the registration validation from her solo project in app.js, adding confirm-password and terms checks and letting valid forms reach the PHP handler.Zeituna Saadia brought about adding specific validation message for quantity and email from her project in app.js,each merged through a pull request.georgina imbuga added the password confirmation tab to the project
+
+
 
 ## Interfaces
 
@@ -51,3 +53,18 @@ File: README.md (members table)
 What conflicted: My branch and main both filled the first empty row of the members table.
 How I resolved it: I merged main into my branch using GitHub's conflict editor and kept Alvin's and Evans's rows along with mine, removing only the conflict markers.
 What I kept: Every member's name, admission number, GitHub username and task.
+
+### PR #24 (Doreen2loud)
+File: backend/includes/header.php
+What conflicted: My branch and main both changed the header menu. main had a new menu that depends on login, with Register at the bottom.
+How I resolved it: I merged main into my branch, resolved the conflict in VS Code, moved Register directly after Home and removed the duplicate and the conflict markers.
+What I kept: main's login-aware menu and theme choice, and every menu item once.
+
+## pr #6 imbugaanyange
+- Resolved the README conflict for Georgina's member entry.
+- Added Georgina Imbuga Anyange to the team members table.
+- Preserved all existing member and task information
+- Kept both the existing members and Georgina's row.
+- Kept the team foundation decisions.
+- Removed duplicate/conflict content and restored the README formatting.
+

@@ -26,6 +26,32 @@ body {
   min-height: 100vh;
 }
 
+body.theme-dark {
+  --primary-color: #5eead4;
+  --primary-hover: #2dd4bf;
+  --bg-color: #111827;
+  --card-bg: #1f2937;
+  --text-color: #e5e7eb;
+  --text-muted: #a8b3c2;
+  --border-color: #374151;
+}
+
+body.theme-dark header,
+body.theme-dark footer {
+  background-color: #17212b;
+}
+
+body.theme-dark .register-form,
+body.theme-dark .product-card,
+body.theme-dark .gallery-control,
+body.theme-dark .search-box input,
+body.theme-dark .filter-box select,
+body.theme-dark .register-form input,
+body.theme-dark .register-form select {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
 /* --- Header & Navigation --- */
 header {
   background-color: rgba(255, 255, 255, 0.92);
@@ -36,6 +62,33 @@ header {
   align-items: center;
   position: relative;
   z-index: 2;
+}
+
+.theme-choice {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.theme-choice select,
+.theme-choice button {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-color);
+  font: inherit;
+  min-height: 36px;
+  padding: 0.3rem 0.5rem;
+}
+
+.theme-choice select {
+  background-color: var(--card-bg);
+}
+
+.theme-choice button {
+  background-color: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
 }
 
 .logo {
@@ -763,6 +816,29 @@ footer {
   padding-left: 1.25rem;
 }
 
+.login-error,
+.flash-message {
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+}
+
+.login-error {
+  background: #fff3f2;
+  border: 1px solid #a32929;
+  color: #7f1d1d;
+}
+
+.flash-message {
+  background: #eaf5ef;
+  border: 1px solid #a8d5bc;
+  color: #176347;
+}
+
+.login-register-link {
+  margin-top: 1.25rem;
+}
+
 .form-field {
   display: grid;
   gap: 0.4rem;
@@ -813,6 +889,10 @@ footer {
   nav ul {
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
+  }
+
+  .theme-choice {
+    flex-wrap: wrap;
   }
 
   nav a {

@@ -62,3 +62,23 @@ What I kept: Every member's name, admission number, GitHub username and task.
 - Kept the team foundation decisions.
 - Removed duplicate/conflict content and restored the README formatting.
 
+
+
+## Race test output
+```
+Request 1: HTTP 303
+Request 2: HTTP 303
+Request 3: HTTP 303
+Request 4: HTTP 303
+Request 5: HTTP 303
+Request 6: HTTP 303
+Request 7: HTTP 303
+Request 8: HTTP 303
+Request 9: HTTP 303
+Request 10: HTTP 303
+
+Registrations accepted (HTTP 303): 10 of 10
+users.json is valid JSON: yes
+Test users found in users.json: 10 of 10
+PASS
+```
